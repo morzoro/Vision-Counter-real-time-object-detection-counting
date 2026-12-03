@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="dot" id="statusDot"></span>
+    <h1>{{ title }}</h1>
+    <span class="muted" id="source"></span>
+  </div>
+  <div class="meta">
+    <span id="status" class="pill">connecting…</span>
+    <span class="muted" title="Only detections at least this confident, seen in N frames in a row, are counted">counting ≥ <b id="countConf">–</b> · <b id="minFrames">–</b> frames · <b id="pending">0</b> unsure</span>
+    <span class="muted"><b id="fps">–</b> FPS</span>
+    <span class="muted">uptime <b id="uptime">–</b></span>
+    <button id="resetBtn" class="ghost">Reset counts</button>
+    <a href="/export.csv" class="btn">Export CSV</a>
+  </div>
+</header>
+
+<main>
+  <section class="video card">
+    <img id="feed" src="/video_feed" alt="Live annotated video stream">
+    <div id="error" class="error hidden"></div>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>In frame now</h2>
+      <div id="currentTiles" class="tiles"></div>
+    </div>
+    <div class="card" id="lineCard">
+      <h2>Line crossings</h2>
+      <table class="totals">
+        <thead><tr><th>Class</th><th>In ↓</th><th>Out ↑</th><th>Net</th></tr></thead>
+        <tbody id="totalsBody"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Latest events</h2>
+      <ul id="events" class="events"></ul>
+    </div>
+  </aside>
+
+  <section class="card chart-card">
+    <div class="chart-head">
+      <h2>Objects in frame over time</h2>
+      <div id="legend" class="legend"></div>
+    </div>
+    <canvas id="chart"></canvas>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
